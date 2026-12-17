@@ -1,23 +1,17 @@
 <script lang="ts">
   import Logo from './Logo.svelte';
   import { site } from './site';
-  import { paths, router } from './router.svelte';
   import { theme, toggleTheme } from './theme.svelte';
 </script>
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href={paths.home} aria-label="{site.studio} home">
+    <a class="brand" href="#top" aria-label="{site.studio} home">
       <Logo size={32} />
     </a>
 
     <nav class="label" aria-label="Main">
-      {#if router.route === 'home'}
-        <a href={paths.project}>{site.project.file}</a>
-      {:else}
-        <a href={paths.home}><span aria-hidden="true">&larr;&nbsp;</span>Astrum</a>
-      {/if}
-      <a href={site.discord.url} target="_blank" rel="noopener noreferrer">Contact</a>
+      <a href="#projects">Projects</a>
       <button
         class="label"
         type="button"

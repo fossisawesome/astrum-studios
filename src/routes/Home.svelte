@@ -1,13 +1,11 @@
 <script lang="ts">
-  import Redacted from '../lib/Redacted.svelte';
   import { reveal, scramble } from '../lib/motion';
-  import { paths } from '../lib/router.svelte';
   import { site } from '../lib/site';
 
   const letters = 'ASTRUM'.split('');
 </script>
 
-<section class="hero">
+<section class="hero" id="top">
   <div class="wrap hero-in">
     <h1 aria-label={site.studio}>
       <span class="word" aria-hidden="true">
@@ -21,30 +19,36 @@
         <span class="dot pulse" aria-hidden="true"></span>
         <span use:scramble={{ delay: 900 }}>Signal 01 / active</span>
       </span>
-      <a class="open" href={paths.project}>
-        Open {site.project.file} <span class="arrow" aria-hidden="true">&rarr;</span>
+      <a class="open" href="#projects">
+        View projects <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap file">
-    <span class="label" use:reveal>{site.project.file} / {site.project.status}</span>
-    <h2 class="display" use:reveal={{ delay: 80 }}>{site.project.title}</h2>
-    <p class="lede" use:reveal={{ delay: 160 }}>{site.project.tagline}</p>
-    <div class="meta label" use:reveal={{ delay: 240 }}>
-      <span>Location</span>
-      <Redacted />
-      <span>Pavlov Shack / Meta Quest</span>
-    </div>
-    <div use:reveal={{ delay: 320 }}>
-      <a class="btn" href={paths.project}>Enter <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    </div>
+<section class="section" id="projects">
+  <div class="wrap projects">
+    <span class="label" use:reveal>Projects</span>
+    <ol class="list">
+      {#each site.projects as project, i}
+        <li class="project" use:reveal={{ delay: 80 + i * 90 }}>
+          <div class="head">
+            <span class="label">{project.file} / {project.kind}</span>
+            <h2 class="title">{project.title}</h2>
+          </div>
+          <div class="body">
+            <p class="summary">{project.summary}</p>
+            <a class="ulink" href={project.link.url} target="_blank" rel="noopener noreferrer">
+              {project.link.label} <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </li>
+      {/each}
+    </ol>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="studio">
   <div class="wrap studio">
     <div class="about">
       <span class="label" use:reveal>Studio</span>
@@ -58,17 +62,6 @@
         </div>
       {/each}
     </dl>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap contact">
-    <h2 class="display" use:reveal>Stay in Contact</h2>
-    <div use:reveal={{ delay: 120 }}>
-      <a class="ulink" href={site.discord.url} target="_blank" rel="noopener noreferrer">
-        {site.discord.label} <span class="arrow" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -191,21 +184,58 @@
     }
   }
 
-  /* File 01 */
+  /* Projects */
 
-  .file {
+  .projects {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 40px;
+    gap: 48px;
     padding-block: clamp(96px, 14vw, 160px);
   }
 
-  .meta {
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
+    gap: 20px 64px;
+    padding-block: 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .head,
+  .body {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .head {
+    gap: 16px;
+  }
+
+  .body {
+    gap: 24px;
+  }
+
+  .title {
+    font-size: clamp(32px, 4.4vw, 60px);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .summary {
+    max-width: 520px;
+    color: var(--mut);
   }
 
   /* Studio */
@@ -253,15 +283,5 @@
 
   .member dd {
     font-size: 20px;
-  }
-
-  /* Contact */
-
-  .contact {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 36px;
-    padding-block: clamp(110px, 16vw, 180px);
   }
 </style>

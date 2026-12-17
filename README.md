@@ -1,8 +1,8 @@
 # Astrum Studios website
 
-Studio site for Astrum Studios and its current project, SCP: Security Breach
-(a mod for Pavlov Shack). Vite + Svelte 5 + TypeScript, plain CSS, no UI
-libraries. It is separate from the mod and ships nothing into the Modkit.
+Studio site for Astrum Studios: a one-page site with its projects (Realism,
+everything-pavlov, routee) and the team. Vite + Svelte 5 + TypeScript, plain
+CSS, no UI libraries.
 
 ## Run it
 
@@ -14,7 +14,7 @@ npm run build    # static site in dist/
 npm run preview  # serve the built site
 ```
 
-The build uses a relative base and hash routes (`#/`, `#/scp-security-breach`),
+The build uses a relative base and in-page anchors (`#projects`, `#studio`),
 so `dist/` can be dropped onto any static host or subfolder with no rewrites.
 
 ## Deploy (GitHub Pages)
@@ -28,19 +28,18 @@ Settings > Pages and set Source to "GitHub Actions".
 
 | What | Where |
 |------|-------|
-| Links, team, project text | `src/lib/site.ts` |
+| Team, projects and their links | `src/lib/site.ts` |
 | Colours, fonts, shared styles, dark/light tokens | `src/app.css` |
-| Home page / project page | `src/routes/Home.svelte`, `src/routes/Project.svelte` |
+| Home page (hero, projects, studio) | `src/routes/Home.svelte` |
 | Nav with theme toggle, footer | `src/lib/Nav.svelte`, `src/lib/Footer.svelte` |
 | Theme logic (saved in `localStorage` as `astrum-theme`) | `src/lib/theme.svelte.ts`, plus the inline script in `index.html` |
-| Hash router | `src/lib/router.svelte.ts` |
 | Scroll reveal and text scramble | `src/lib/motion.ts` |
 | Logo (navy + pale PNGs, switched by theme) | `src/lib/Logo.svelte`, `src/assets/logo-*.png`, favicons in `public/` |
 
-## Still to fill in
+## Adding a project
 
-- **mod.io link**: set `modio` in `src/lib/site.ts`. While it is empty the
-  site shows a "mod.io link soon" placeholder instead of a button.
+Add an entry to `projects` in `src/lib/site.ts` (file number, kind, title,
+one or two sentence summary, and a link). The home page lists them in order.
 
 ## Notes
 
@@ -50,4 +49,4 @@ Settings > Pages and set Source to "GitHub Actions".
 
 ## Licence
 
-GPL-3.0, see `LICENSE`. Note that CC BY-SA 3.0 material (SCP Foundation content, Containment Breach assets) is not GPLv3-compatible, so keep it out of this repo; the site only credits it.
+GPL-3.0, see `LICENSE`.

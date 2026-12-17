@@ -1,6 +1,5 @@
 <script lang="ts">
   import { site } from './site';
-  import { paths, router } from './router.svelte';
 
   const year = new Date().getFullYear();
 </script>
@@ -9,18 +8,9 @@
   <div class="wrap inner">
     <div class="row label">
       <span>&copy; {year} {site.studio}</span>
-      {#if router.route === 'project'}
-        <a href={paths.home}>Astrum</a>
-      {:else if site.modio}
-        <a href={site.modio} target="_blank" rel="noopener noreferrer">mod.io</a>
-      {/if}
+      <a href="#projects">Projects</a>
     </div>
-    <p>
-      {site.project.title} is a fan-made mod and is not affiliated with Vankrupt Games or Northwood Studios. Inspired
-      by SCP: Secret Laboratory by Northwood Studios. Built with assets from SCP: Containment Breach by Joonas &ldquo;Regalis&rdquo; Rikkonen and Undertow Games. Content
-      relating to the SCP Foundation is licensed under Creative Commons Attribution-ShareAlike 3.0 and is based on
-      works from scpwiki.com and its authors.
-    </p>
+    <p>Realism and everything-pavlov are fan-made and are not affiliated with Vankrupt Games.</p>
   </div>
 </footer>
 
